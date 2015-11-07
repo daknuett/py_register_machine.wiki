@@ -1,0 +1,31 @@
+Here is a list of the most important core directives
+
+| directive  | \<a\>  |\<b\>   |description   |  
+|---|---|---|---|
+| mov  | a  | b  | move the content of a to b  |
+| add  | a  | b  | add the content of a to  the content of b, store in b |
+| addi  | a  | b  | add a to the content of b, store in b  |
+| sub | a | b | subtract the content of b from the content of a, store in b |
+| subi | a | b | subtract the content b from a, store in b |
+| ldi | a | b | load a into the content of b |
+| mul | a | b | multiply the content of b with the content of a, store in b |
+| div | a | b | divide the content of a by the content of b, store in b |
+| inc | a | - | increase a (a++) |
+| dec | a | - | decrease a (a--) |
+| neg | a | - | a =  a * (-1) |
+| jmp | a | - | jump to the address a |
+| pjmp | a | - | jump to the address specified in a |
+| jne | a | b | if a != 0, jump to b |
+| jeq | a | b | if a == 0, jump to b |
+| or | a | b | b = a \| b |
+| xor | a | b | b = a ^ b |
+| and | a | b | b = a & b |
+| call | a | - | go to the address a and execute, then jump back to this address |
+| ret | - | - | return from call |
+
+___Important___: __all__  and __only__ the code blocks, that are __call__ed have to be ended using __ret__! 
+
+There are also jgt, jlt, jle, jge ( and the pointer versions pjgt,...),   
+the immediate ori, xori, andi,  
+the modulo mod and modi,  
+and other directives will be added!
