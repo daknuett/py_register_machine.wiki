@@ -42,9 +42,9 @@ The easiest way of doing this is to write it inside the `__init__` function.
 
     class Ram(object):
         def __init__(self,*args):
-        # ...
-        def hw_print_int():
-            print(self.read(0))
+            # ...
+            def hw_print_int():
+                print(self.read(0))
 
 So this is our nested function and we can access `self`.
 
@@ -68,3 +68,5 @@ Example for printing something:
     ldi 5 0
     ldi 04 3
     ; now it will be printed.
+
+The finished work is in branch `hw_print`.
