@@ -56,3 +56,15 @@ You only need to add the command:
 
     # inside Ram.__init__
     self.add_SFR_callback(0x04,SFR_COMM(hw_print_int))
+
+So now every time you write `0x04` into your _SFR_ it will print the content of `0`.
+
+That's it! 
+
+Example for printing something:
+
+    ; my SFR is in 0x3.
+    ; load 5 into 0
+    ldi 5 0
+    ldi 04 3
+    ; now it will be printed.
