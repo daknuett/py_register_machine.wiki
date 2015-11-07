@@ -50,7 +50,7 @@ So this is our nested function and we can access `self`.
 
 ___3. Tell the engine what to do___
 
-Now we have tot ell the engine hat to do, if somebody writes a value into __3__.
+Now we have to tell the engine hat to do, if somebody writes a value into __3__.
 
 You only need to add the command:
 
