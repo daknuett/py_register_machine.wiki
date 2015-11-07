@@ -14,6 +14,7 @@ The easiest way of writing a hardware function is to add a __Special Function Co
 This means, that on every write to the _SFR_ the engine will try to execute a function. This function is identified by the value in the _SFR_, you can add commands by using the _memory.Ram.add\_SFR\_callback_ method.
 
 So what we want to do is:
+
 *print an integer to stdout
 *the integer is stored in a register (let's say __0__)
 *by writing a value to the _SFR_ (by default at __3__) the function will be executed.
