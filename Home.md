@@ -42,7 +42,7 @@ this is the scheme, every Processor method has:
 _read data_[, _modify data_], _write data_
 
 The addressing is in the same name space, so accessing the ram (which also contains the registers)
-and accessing the flash is used the same commands, the flash names pace is above the ram name space.
+and accessing the flash is done by using the same commands, the flash's name space is above the ram's name space.
 
 If you are accessing memory, (especially if you are implementing pointers) you might have to
 handle segmentation faults. The c library provides some protection against _real SIGSEGV_,
