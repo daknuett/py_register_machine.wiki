@@ -23,7 +23,7 @@ Here is a list of the most important core directives
 | call | a | - | go to the address a and execute, then jump back to this address |
 | ret | - | - | return from call |
 
-___Important___: __all__  and __only__ the code blocks, that are __call__ed have to be ended using __ret__! 
+___Important___: __all__  and __only__ the code blocks, that are __call__ ed have to be ended using __ret__! 
 
 There are also jgt, jlt, jle, jge ( and the pointer versions pjgt,...),   
 the immediate ori, xori, andi,  
