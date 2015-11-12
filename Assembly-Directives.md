@@ -31,10 +31,18 @@ the modulo mod and modi.
 
 **On branch _push_ (and merged)**:
 
-| directive | a | b | description |
+| directive | \<a\> | \<b\> | description |
 |-----------|---|---|-------------|
 | push | a | - | push the content of the register _a_ to the _hardware stack_ of _a_ |
 | pop | a | - | pop from the _hardware stack_ of _a_ into _a_ |
 
+**On branch _current_ and merged**(after 12.11.2015):
+
+| directive | \<a\> | \<b\> | description |
+|-----------|---|---|-------------|
+| movp | a | b | move the content of a to the memory specified in b (-> b is a pointer)|
+| pmov | a | b | move the content of the memory specified in a to b |
+| mov | (a) | b | alias of `pmov` |
+| mov | a | (b) | alias of `movp` |
 
 And other directives will be added!
