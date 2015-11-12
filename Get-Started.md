@@ -28,3 +28,10 @@ will help you.
 When you find bugs in the code you may send me a pull request,
 but think of this: often the assembly code you write is not perfectly correct!
 
+# Working
+
+You can assemble programs using `assemble.py`.
+
+Then you can use the generated flash file to execute it on a processor.
+(__Warning__: you _have to_ use the assembler with the same processor as for the execution)
+
