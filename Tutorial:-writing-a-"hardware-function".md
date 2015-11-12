@@ -74,3 +74,5 @@ Example for printing something:
     ; now it will be printed.
 
 The finished work is in branch `hw_print`.
+
+__On 12.11.2015__ (DD.MM.YYYY) `hw_print` has been merged to `master`, as it is so usefull.
