@@ -51,6 +51,8 @@ and provide some better debugging.
 
 __After this__ you can expand the Processor's  _stddef_ dict and the dicts _tb\_commands_ (if you need 2 args), _db\_commands_ (if you need 1 arg) or the _sg\_commands_ (you may guess for how many args).
 
-As the assembler.Assembler uses a processor.Processor to assemble the flash,
+As the `assembler.Assembler` uses a `processor.Processor` to assemble the program,
 you only have to edit the _assembler.Assembler.i\_commands_, if you use an argument directly from the flash.
 
+# Block Diagram
+![blocks](https://github.com/daknuett/py_register_machine/wiki/py_register_machine_blocks.png)
