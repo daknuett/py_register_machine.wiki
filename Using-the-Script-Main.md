@@ -1,0 +1,38 @@
+__The file__ `main.py` is a _ready to use_ register machine.
+
+Currently it consists of a Flash with the size _1000_, a Ram with the size _400_ and 10 registers.
+The registers serve the following functions:
+
+| Register Index | Function |
+|--------------|----------|
+| 0 | standart register |
+| 1 | standart register |
+| 2 | output register to `/dev/stdout`|
+| 3 | Special Function Register (_SFR_)  |
+| 4 | standart register |
+| . | " |
+| 9 | standart register |
+| 10 | IO register: LCD putc |
+| 11 | IO register: LCD cursor |
+
+The LCD registers  are used by the module `basic_graph`.  
+It uses the default Processor of branch `current`.   
+
+___Usage___:
+
+`python3 main.py (procdef|execute) <filename>`
+
+* at first you have to generate a processor definition for your assembler: `python3 main.py procdef prc.def`
+* then you are able to assemble a file: `python3 assemble.py -p prc.def -f test.asm -o test.flash`
+* and finally execute it: `python3 main.py execute test.flas`
+
+___SFR Commands___:
+
+| number | function |
+|--------|----------|
+| ff | halt the machine |
+| 04 | print the number in 0 as an integer |
+| 05 | dump the ram |
+| 06 | execute a final mainloop for the LCD |
+
+
