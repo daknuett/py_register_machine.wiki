@@ -35,3 +35,5 @@ You can assemble programs using `assemble.py`.
 Then you can use the generated flash file to execute it on a processor.
 (__Warning__: you _have to_ use the assembler with the same processor as for the execution)
 
+You may take a look at https://github.com/daknuett/py_register_machine/wiki/Using-the-Script-Main for more infos about using the assembler and the _ready to go_ register machine.
+
