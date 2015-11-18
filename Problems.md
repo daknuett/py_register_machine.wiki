@@ -15,7 +15,7 @@ You will have to store every element!!
 
 # 2 Problems with the Assembler
 
-___Assebler directives___ not recognized by the assembler
+___Assembler directives___ not recognized by the assembler
 
 There are two explanations for this:
 
