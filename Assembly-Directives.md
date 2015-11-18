@@ -17,17 +17,21 @@ Here is a list of the most important core directives
 | pjmp | a | - | jump to the address specified in a |
 | jne | a | b | if a != 0, jump to b |
 | jeq | a | b | if a == 0, jump to b |
+| jgt | a | b | if a > 0, jump to b |
+| jge | a | b | if a >= 0, jump to b |
+| jlt | a | b | if a < 0, jump to b |
+| jle | a | b | if a <= 0, jump to b |
 | or | a | b | b = a \| b |
 | xor | a | b | b = a ^ b |
 | and | a | b | b = a & b |
+| mod | a | b | b = a % b |
 | call | a | - | go to the address a and execute, then jump back to this address |
 | ret | - | - | return from call |
 
 ___Important___: __all__  and __only__ the code blocks, that are __call__ ed have to be ended using __ret__! 
 
-There are also jgt, jlt, jle, jge ( and the pointer versions pjgt,...),   
-the immediate ori, xori, andi and  
-the modulo mod and modi.
+There are also pjgt, pjlt, pjle, pjge, pjeq,... for jumping to pointers,   
+the immediate ori, xori, andi and  modi.
 
 **On branch _push_ (and merged)**:
 
