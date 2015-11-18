@@ -24,7 +24,7 @@ ___Usage___:
 
 * at first you have to generate a processor definition for your assembler: `python3 main.py procdef prc.def`
 * then you are able to assemble a file: `python3 assemble.py -p prc.def -f test.asm -o test.flash`
-* and finally execute it: `python3 main.py execute test.flas`
+* and finally execute it: `python3 main.py execute test.flash`
 
 ___SFR Commands___:
 
