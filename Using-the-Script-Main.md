@@ -9,9 +9,9 @@ The registers serve the following functions:
 | 1 | standart register |
 | 2 | output register to `/dev/stdout`|
 | 3 | Special Function Register (_SFR_)  |
-| 4 | standart register |
+| 4 | standard register |
 | . | " |
-| 9 | standart register |
+| 9 | standard register |
 | 10 | IO register: LCD putc |
 | 11 | IO register: LCD cursor |
 
