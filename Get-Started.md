@@ -1,10 +1,10 @@
-# Compiling
+## Compiling
 
 Compile the shared library (the only compiled part) using `make`.
 
 Then you are done with compiling!
 
-# First tests
+## First tests
 
 Every `.py` file has his own test section. You may want to run
     
@@ -17,20 +17,24 @@ is included and another assembly file is imported.
 You can add own code to `test.asm` or to `fib.asm`,
 but the main scope is to write your very ow programs.
 
-# Debugging
+## Debugging
 
 There are a few things, that can go wrong, but python makes it easy to 
 debug it. Adding `print` statements in `processor.py` or `assembler.py`
 will help you.
 
-# Errors
+## Errors
 
 When you find bugs in the code you may send me a pull request,
 but think of this: often the assembly code you write is not perfectly correct!
 
-# Working
+## Working
 
 You can assemble programs using `assemble.py`.
+
+Usage of assemble.py:
+
+    python3 assemble.py -p <processor definition> -f <assembly file> [-o output file]
 
 Then you can use the generated flash file to execute it on a processor.
 (__Warning__: you _have to_ use the assembler with the same processor as for the execution)
