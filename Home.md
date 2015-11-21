@@ -10,7 +10,7 @@ You may use it to
 * learn how to write compilers/assemblers/linkers
 * learn how to write/extend a register machine
 
-# Why Python3?
+## Why Python3?
 
 I think, that many problems can be handled very efficiently using python.
 Especially if you want to extend the engine, you may be faster using python.
@@ -21,7 +21,7 @@ Some stuff, like pointer arithmetic are very hard in python. So I thought,
 it would be nicer to handle this in a fast c library and use bindings to this 
 library.
 
-# How can I add more assembly directives to the engine?
+## How can I add more assembly directives to the engine?
 
 __At first__ you have to write the methods for processor.Processor.
 Take a look at this:
@@ -54,5 +54,5 @@ __After this__ you can expand the Processor's  _stddef_ dict and the dicts _tb\_
 As the `assembler.Assembler` uses a `processor.Processor` to assemble the program,
 you only have to edit the _assembler.Assembler.i\_commands_, if you use an argument directly from the flash.
 
-# Block Diagram
+## Block Diagram
 ![blocks](https://github.com/daknuett/py_register_machine/wiki/py_register_machine_blocks.png)
