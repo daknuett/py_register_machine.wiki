@@ -35,4 +35,16 @@ ___SFR Commands___:
 | 05 | dump the ram |
 | 06 | execute a final mainloop for the LCD |
 
+### stddef.inc
+
+The file `stddef.inc` provides some usefull definitions:
+
+* register aliases: 
+ * std registers are `r[0-7]` 
+ * the _Special Function Register_ is `SFR`
+ * the output register is `out1`
+ * the LCD registers are `LCD_chr` and `LCD_cur`
+* Memory constants:
+ * `RAMEND_HIGH` is above the last `RAM` block
+ * `RAMEND_LOW` is the first `RAM` block 
 
