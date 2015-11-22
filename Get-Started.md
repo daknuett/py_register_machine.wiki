@@ -56,5 +56,28 @@ Usage of assemble.py:
 Then you can use the generated flash file to execute it on a processor.
 (__Warning__: you _have to_ use the assembler with the same processor as for the execution)
 
+### Importing Code
+
+You can import code into your main file using the `#import` statement.  
+This will append the content of the imported file at the end of the current file.  
+
+    ; file stuff.asm
+    foo:
+    ldi 'f' 2
+    ldi 'o' 2
+    ldi 'o' 2
+    ret
+
+    ; file main.asm
+    #import<stuff.asm>
+    ; imports from the std include dir (./assemblys/)
+    ; or
+    #import"stuff.asm"
+    ; imports from ./
+    start:
+    call foo
+    ldi a 2
+    ldi ff 3
+
 You may take a look at https://github.com/daknuett/py_register_machine/wiki/Using-the-Script-Main for more infos about using the assembler and the _ready to go_ register machine.
 
