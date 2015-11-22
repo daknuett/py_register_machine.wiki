@@ -15,14 +15,14 @@ You will have to store every element!!
 
 # 2 Problems with the Assembler
 
-___Assembler directives___ not recognized by the assembler
+___Assembler directives or mnemonics___ not recognized by the assembler
 
 There are two explanations for this:
 
-* The directive is just not implemented!  
+* The directive or mnemonic is just not implemented!  
 You are welcome to implement it and send a pull request.
-* The processor you are using does not support the directive.  
-As the `processor.Processor` is a __generic__ processor you may need to set the directives manually. You can do this in the constructor: `p=Processor(tb_commands={0x1:"add",0x2:"sub",0x3:"mov"})`.
+* The processor you are using does not support the mnemonic.  
+As the `processor.Processor` is a __generic__ processor you may need to set the mnemonics manually. You can do this in the constructor: `p=Processor(tb_commands={0x1:"add",0x2:"sub",0x3:"mov"})`.
 
 ___Remembering the memory addresses is too complex___
 
