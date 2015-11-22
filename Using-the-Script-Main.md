@@ -1,6 +1,6 @@
 __The file__ `main.py` is a _ready to use_ register machine.
 
-Currently it consists of a Flash with the size _1000_, a Ram with the size _400_ and 10 registers.
+Currently it consists of a Flash with the size _1000_, a Ram with the size _400_ and 12 registers.
 The registers serve the following functions:
 
 | Register Index | Function |
@@ -48,3 +48,8 @@ The file `stddef.inc` provides some usefull definitions:
  * `RAMEND_HIGH` is above the last `RAM` block
  * `RAMEND_LOW` is the first `RAM` block 
 
+### LCD like graphics
+
+By default a LCD like graphic interface is provided.  
+It is based on the `tkinter.Canvas` object.  
+The setup is done automatically, by writing to `LCD_chr` and `LCD_cur` characters can be displayed. 
