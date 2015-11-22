@@ -17,11 +17,28 @@ is included and another assembly file is imported.
 You can add own code to `test.asm` or to `fib.asm`,
 but the main scope is to write your very ow programs.
 
+___NOTE___:
+
+As the file `stdddef.inc` is not designed for the test in `assembler.py` it might not work as expected.  
+Use the script main https://github.com/daknuett/py_register_machine/wiki/Using-the-Script-Main .
+
+
 ## Debugging
 
 There are a few things, that can go wrong, but python makes it easy to 
 debug it. Adding `print` statements in `processor.py` or `assembler.py`
 will help you.
+
+There are `DEBUG` switches in `processor.py` and `assembler.py`.  
+The debug switch in `Processor` will turn on output like this:
+
+    1 mov 0 1
+    1 mov 5 6
+    ^ ^   ^ ^
+    | |   | |-- argument 2 (optional)
+    | |   |---- argument 1 (optional)
+    | |-------- disassembly
+    |---------- command 
 
 ## Errors
 
