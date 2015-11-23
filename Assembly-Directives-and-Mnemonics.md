@@ -49,7 +49,7 @@ the immediate ori, xori, andi and  modi.
 | mov | (a) | b | alias of `pmov` |
 | mov | a | (b) | alias of `movp` |
 
-**directives **
+**directives**
 
 | directive | \<a\> | \<b\> | description |
 |-----------|-------|-------|-------------|
