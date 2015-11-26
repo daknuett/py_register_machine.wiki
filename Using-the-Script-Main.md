@@ -53,3 +53,6 @@ The file `stddef.inc` provides some usefull definitions:
 By default a LCD like graphic interface is provided.  
 It is based on the `tkinter.Canvas` object.  
 The setup is done automatically, by writing to `LCD_chr` and `LCD_cur` characters can be displayed. 
+An example is `assembly/basic_graphic_test.asm`. By default no colours are provided, but this can be implemented fast.
+
+![LCD like graphics example](https://github.com/daknuett/py_register_machine/wiki/py_register_machine_lcd.png)
