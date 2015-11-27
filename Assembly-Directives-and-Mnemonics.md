@@ -27,6 +27,7 @@ Here is a list of the most important core directives
 | mod | a | b | b = a % b |
 | call | a | - | go to the address a and execute, then jump back to this address |
 | ret | - | - | return from call |
+| fdump | - | - | save the flash |
 
 ___Important___: __all__  and __only__ the code blocks, that are __call__ ed have to be ended using __ret__! 
 
@@ -54,5 +55,6 @@ the immediate ori, xori, andi and  modi.
 | directive | \<a\> | \<b\> | description |
 |-----------|-------|-------|-------------|
 | .set | a | b | set a memory block at the current address to b and define the static symbol a pointing to this address |
+| .string | a | "b" | set the following memory blocks to the null terminated string b and and define the static symbol a pointing to the first address of the string |
 
 And other directives / mnemonics will be added!
