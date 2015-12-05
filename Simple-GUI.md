@@ -3,7 +3,7 @@ ___The Simple GUI___
 As many people are uncomfortable with using the command line ( _I_ cannot understand them....)  
 I created a simple GUI/IDE for the register machine.
 
-![sGUI](https://github.com/daknuett/py_register_machine/wiki/sGUI.png)
+![sGUI](https://github.com/daknuett/py_register_machine/wiki/sGui.png)
 
 It is developed under branch `sGUI` and merged to master.
 
