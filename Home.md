@@ -56,3 +56,11 @@ you only have to edit the _assembler.Assembler.i\_commands_, if you use an argum
 
 ## Block Diagram
 ![blocks](https://github.com/daknuett/py_register_machine/wiki/py_register_machine_blocks.png)
+
+## Tutorials & infos
+
+__DE__:
+
+https://github.com/daknuett/py_register_machine/blob/tutorials/tutorials/basics_01_DE.pdf
+
+https://github.com/daknuett/py_register_machine/blob/tutorials/tutorials/design_01_DE.pdf
