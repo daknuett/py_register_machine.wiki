@@ -34,6 +34,7 @@ ___SFR Commands___:
 | 04 | print the number in 0 as an integer |
 | 05 | dump the ram |
 | 06 | execute a final mainloop for the LCD |
+| fe | stop executing (without shutting down the engine) |
 
 ### stddef.inc
 
