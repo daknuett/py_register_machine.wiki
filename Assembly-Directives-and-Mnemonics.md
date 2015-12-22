@@ -58,3 +58,15 @@ the immediate ori, xori, andi and  modi.
 | .string | a | "b" | set the following memory blocks to the null terminated string b and and define the static symbol a pointing to the first address of the string |
 
 And other directives / mnemonics will be added!
+
+
+### Preassembled Arithmetics
+
+To easily process memory access, for example at function calls I have added a way to process 
+arithmetics _at compile time_. These are python3 code and have to be set in brackets `[` and `]`.    
+For example:
+
+    ; to get the second param of a function
+    ldi [ int(" RAMEND_LOW ",16)+1] r0
+    pmov r0 r1
+
