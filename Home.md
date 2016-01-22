@@ -21,7 +21,7 @@ Some stuff, like pointer arithmetic are very hard in python. So I thought,
 it would be nicer to handle this in a fast c library and use bindings to this 
 library.
 
-## How can I add more assembly directives to the engine?
+## How can I add more assembly mnemonics to the engine?
 
 __At first__ you have to write the methods for processor.Processor.
 Take a look at this:
