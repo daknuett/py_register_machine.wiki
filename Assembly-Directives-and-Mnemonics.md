@@ -31,8 +31,8 @@ Here is a list of the most important core directives
 
 ___Important___: __all__  and __only__ the code blocks, that are __call__ ed have to be ended using __ret__! 
 
-There are also pjgt, pjlt, pjle, pjge, pjeq,... for jumping to pointers,   
-the immediate ori, xori, andi and  modi.
+There are also `pjgt`, `pjlt`, `pjle`, `pjge`, `pjeq`,... for jumping to pointers and   
+the immediate `ori`, `xori`, `andi` and  `modi`.
 
 **On branch _push_ (and merged)**:
 
