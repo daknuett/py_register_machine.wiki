@@ -67,6 +67,15 @@ arithmetics _at compile time_. These are python3 code and have to be set in brac
 For example:
 
     ; to get the second param of a function
+    ; int(str,int) converts the string ``str'' to an int with base ``int''
+    ; RAMEND_LOW is the preprocessor macro for the first ram address
+    ; The current preprocessor needs  the spaces to recognize the command 
+    ; RAMEND_LOW is hex.
     ldi [ int(" RAMEND_LOW ",16)+1] r0
     pmov r0 r1
+
+Example: calculate the size of RAM
+
+    ldi [ int(" RAMEND_HIGH ",16) - int(" RAMEND_LOW ",16)] r1
+    ; size of RAM now in r1
 
