@@ -5,7 +5,7 @@ But this writes the value of the register just as an _ascii_ letter.
 
 So very usefull for debugging and proper output would be a function to print integers as _integers_ and not as _characters_.
 
-So here is how to write a "hardware function", a function, that is in the virtual machine's "hardware".
+So here is how to write a "hardware function", a function, that is implemented in the virtual machine's "hardware".
 
 ___1. Define what to do___
 
