@@ -32,17 +32,17 @@ will help you.
 There are `DEBUG` switches in `processor.py` and `assembler.py`.  
 The debug switch in `Processor` will turn on output like this:
 
-    1 mov 0 1
-    1 mov 5 6
-    ^ ^   ^ ^
-    | |   | |-- argument 2 (optional)
-    | |   |---- argument 1 (optional)
-    | |-------- disassembly
-    |---------- command 
+    --word[44]: 1 (= <mov>) <0> <5>
+            ^    ^     ^     ^   ^
+            |    |     |     |   |-- argument 2 (optional)
+            |    |     |     |------ argument 1 (optional)
+            |    |     |------------ disassembly
+            |    |------------------ command 
+            |----------------------- address in words (addrspace_inflash)
 
 ## Errors
 
-When you find bugs in the code you may send me a pull request,
+When you find bugs in the code you may send a pull request,
 but think of this: often the assembly code you write is not perfectly correct!
 
 ## Working
