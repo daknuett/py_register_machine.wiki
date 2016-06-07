@@ -60,7 +60,7 @@ The `python-space` is using hand-written wrappers using `ctypes` to use the `c-s
 In a `python3-shell` you are able to play with both the python and c objects:
 
     >>> from py_register_machine.core.memory import *
-    >>> r = Ram(300)
+    >>> r = Ram(300, registers = None, register_count = 0)
     # you can access the c-space object using
     >>> r._repr
     # reading and writing from/to the ram
@@ -69,3 +69,65 @@ In a `python3-shell` you are able to play with both the python and c objects:
     >>> r.write(0,5)
     >>> r.read(0)
     5
+    # The shard lib is stored in memlib:
+    >>> r.memlib.Ram_read(r._repr, 0)
+    5
+
+## The Processor and his memory
+
+The `py_register_machine.core.processor.Processor` is used to automatically perform operations on your Memory,  
+but in a python shell you can follow every step.
+
+In the same shell:
+
+    >>> from py_register_machine.core.processor import *
+    >>> p = Processor(ram = r)
+    # now write a little program in machine language:
+    #     inc 20
+    #     xor 20 21 
+    >>> program = [6, 20, 27, -2]
+    >>> for offset, word in enumerate(program):
+    ...     r.write(offset, word)
+    ...
+    # So now we are able to execute a command.
+    # But at first we have to set the Program Counter of the processor to the right address:
+    >>> p.PC = 0
+    # Now execute one command.
+    # This equals one cycle of a real processor. 
+    >>> p.__process__(p.PC)
+    2  # This is how many words the command and his operands used
+    # so what is the Program Counter now?
+    >>> p.PC
+    2
+    # The value of word 20 is now
+    >>> r.read(20)
+    1
+    # keep on processing....
+    >>> p.__process__(p.PC)
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+      File "/home/daniel/informatik/PyRegisterMachine/py_register_machine/core/processor.py", line 352, in __process__
+        self.stddef[self.db_commands[com]](self, _ptr_loc.read(ptr + 1))
+      File "/home/daniel/informatik/PyRegisterMachine/py_register_machine/core/processor_functions.py", line 159, in jmp
+        self.__jmp__(loc)
+      File "/home/daniel/informatik/PyRegisterMachine/py_register_machine/core/processor.py", line 300, in __jmp__
+        raise JMPException(str(oldloc))
+    py_register_machine.core.processor.JMPException: 2
+    # Wow. Is the system damaged? 
+    # No. At every __jmp__ (a jmp or call command) an Exception will be raised to notify the System.
+    # But if we check the Program Counter:
+    >>> p.PC
+    0
+    # so we are able to process one cycle again:
+    >>> p.__process__(p.PC)
+    2
+    # and check the ram
+    >>> r.read(20)
+    2
+
+
+    # and there is yet another way to execute a command:
+    >>> p.mov(p, 20, 21)
+    >>> r.read(21)
+    2
+
