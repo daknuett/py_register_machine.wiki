@@ -132,3 +132,26 @@ In the same shell:
     >>> r.read(21)
     2
 
+## Interrupts
+
+### Interrupts in general
+
+In general interrupts are an external or internal signal that causes the processor to react to this
+signal. Every real processor has a fixed number of such signals and for every signal one Program Counter state.
+
+If the signal reaches the processor ( and this signal is enabled) the processor sets the Program Counter to the vector of the interrupt and continues executing from there.
+
+Usually those vectors are at the beginning of the RAM.
+
+### Interrupts in PyRegisterMachine
+
+Just like a real processor, `py_register_machine.core.processor.Processor` will jump to an interrupt vector address, if a signal is caused, for example by a Timer. But because PyRegisterMachine is generic the Interrupt Vectors are at the end of the flash memory and grow with every registered Interrupt to the start of the flash.
+
+You are able to register an Interrupt manually in a python shell:
+
+    >>> from py_register_machine.core.memory import *
+    >>> from py_register_machine.core.processor import *
+    >>> r = Ram(300, registers = None, register_count = 0)
+    >>> f = Flash(200)
+    >>> p = Processor(ram = r flash = f); p.PC = 0
+    >>> i = InterruptDescriptor("foo")
