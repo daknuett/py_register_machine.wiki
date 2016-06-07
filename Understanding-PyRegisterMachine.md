@@ -53,4 +53,19 @@ you can see that a `Ram` object consists of
 * The `regs_coung: unsigned int`:   
   Number of registers, the size of `mem` is `memsize - regs_count`.
 
-The Flash is represented in just the same way, just the Registers are missing.  
+The Flash is represented in just the same way, just the Registers are missing. 
+
+The `python-space` is using hand-written wrappers using `ctypes` to use the `c-space` objects.
+
+In a `python3-shell` you are able to play with both the python and c objects:
+
+    >>> from py_register_machine.core.memory import *
+    >>> r = Ram(300)
+    # you can access the c-space object using
+    >>> r._repr
+    # reading and writing from/to the ram
+    >>> r.read(0)
+    0
+    >>> r.write(0,5)
+    >>> r.read(0)
+    5
