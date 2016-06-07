@@ -69,7 +69,8 @@ In a `python3-shell` you are able to play with both the python and c objects:
     >>> r.write(0,5)
     >>> r.read(0)
     5
-    # The shard lib is stored in memlib:
+    # now in c-space
+    # The shared lib is stored in memlib:
     >>> r.memlib.Ram_read(r._repr, 0)
     5
 
