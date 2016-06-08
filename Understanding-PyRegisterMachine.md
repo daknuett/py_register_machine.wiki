@@ -155,3 +155,38 @@ You are able to register an Interrupt manually in a python shell:
     >>> f = Flash(200)
     >>> p = Processor(ram = r flash = f); p.PC = 0
     >>> i = InterruptDescriptor("foo")
+    >>> p.register_interrupt(i)
+    # Now we can get the Address of the Interrupt vector
+    >>> p.interrupt_address_from_name("foo")
+    495
+    # But the size of our Flash is only 200!
+    # The address is in the complete namespace,
+    # to get the addrspace_inflash address we need to subtract
+    # the size of the Ram:
+    >>> p.interrupt_address_from_name("foo") - r.size
+    195
+    # so now we are able to program the interrupt vector
+    # (in machine language):
+    #     inc 22
+    #     ret 
+    >>> interrupt_program = [6, 22, 11]
+    >>> for offset, word in enumerate(interrupt_program):
+    ...    f.write(195 + offset, word)
+    ...
+    # Now we are able to interrupt the processor
+    >>> p.interrupt("foo")
+    >>> p.__process__(p.PC)
+    # Now we get a JMPException, because the Processor jumped to the InterruptVector.
+    # process the next cycle
+    >>> p.__process__(p.PC)
+    2
+    # and check for the content of 22
+    >>> r.read(22)
+    1
+    # but there is yet another way to raise a signal:
+    # The Processor uses a socket.socketpair to handle Interrupts threadsafe.
+    # So we are able to write the interrupt address to this socket
+    >>> p.subthread_socket.send(bytes(hex(495), "utf-8"))
+    5
+    >>> p.__process__(p.PC)
+    # and JMPException again
