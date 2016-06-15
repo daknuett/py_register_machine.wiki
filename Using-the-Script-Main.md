@@ -1,6 +1,6 @@
 __The file__ `main.py` is a _ready to use_ register machine.
 
-Currently it consists of a Flash with the size _1000_, a Ram with the size _400_ and 12 registers.
+Currently the processor definition `old_processor.def` consists of a Flash with the size _1000_, a Ram with the size _400_ and 12 registers.
 The registers serve the following functions:
 
 | Register Index | Function |
@@ -17,6 +17,19 @@ The registers serve the following functions:
 
 The LCD registers  are used by the module `basic_graph`.  
 It uses the default Processor of branch `current`.   
+
+The processor definition of `new_processor` has the following layout:   
+
+| Register Index | Function |
+|--------------|----------|
+| 0 | standart register |
+| 1 | standart register |
+| ... | " |
+| 18 | Special Function Register (_SFR_)|
+| 19 | IORegister( _GIFR_) |
+| 20 | IORegister( _T0TSR_) |
+| 21 | Outputregister( _out1_)|
+
 
 ___Usage___:
 
