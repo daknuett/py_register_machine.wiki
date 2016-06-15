@@ -18,7 +18,7 @@ The registers serve the following functions:
 The LCD registers  are used by the module `basic_graph`.  
 It uses the default Processor of branch `current`.   
 
-The processor definition of `new_processor` has the following layout:   
+The processor definition of `new_processor.def` (used in `stddef.inc`) has the following layout:   
 
 | Register Index | Function |
 |--------------|----------|
@@ -33,7 +33,7 @@ The processor definition of `new_processor` has the following layout:
 
 ___Usage___:
 
-`python3 main.py (procdef|execute) <filename>`
+`python3 main.py  <filename> <processor definition file>`
 
 * at first you have to generate a processor definition for your assembler: `python3 main.py procdef prc.def`
 * then you are able to assemble a file: `python3 assemble.py -p prc.def -f test.asm -o test.flash`
@@ -51,7 +51,7 @@ ___SFR Commands___:
 
 ### stddef.inc
 
-The file `stddef.inc` provides some usefull definitions:
+The file `old_stddef.inc` provides some usefull definitions:
 
 * register aliases: 
  * std registers are `r[0-7]` 
@@ -62,7 +62,20 @@ The file `stddef.inc` provides some usefull definitions:
  * `RAMEND_HIGH` is above the last `RAM` block
  * `RAMEND_LOW` is the first `RAM` block 
 
+The new `stddef.inc`( = `new_stddef.inc`) provides this definitions:
+
+* register aliases: 
+ * std registers are `r[0-17]` 
+ * the _Special Function Register_ is `SFR`
+ * the output register is `out1`
+ * the Interrupt registers are `GIFR` (Global Interrupt Flag Register) and `T0TSR` (Timer 0 Time Set Register)
+* Memory constants:
+ * `RAMEND_HIGH` is above the last `RAM` block
+ * `RAMEND_LOW` is the first `RAM` block 
+
+
 ### LCD like graphics
+___LCD does only work with `old_stddef.inc` and `old_processor.def`!___
 
 By default a LCD like graphic interface is provided.  
 It is based on the `tkinter.Canvas` object.  
