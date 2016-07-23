@@ -17,6 +17,7 @@ Place a file `test.c` in the directory `py_register_machine/c_src` and insert th
 
     int main(void)
     {
+        Ram * ram = newRam(50, NULL, 0);
         // read the first word
         printf("Ram_read(ram, 0): %d\n",Ram_read(ram, 0));
         // write the first word
